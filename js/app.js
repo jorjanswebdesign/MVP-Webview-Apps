@@ -66,7 +66,7 @@ async function loadApps() {
 }
 
 function authPage() {
-  const redirectTo = location.origin + '/dashboard'
+  const redirectTo = 'https://webview-maker-two.vercel.app/'
   const oauthError = new URLSearchParams(location.search).get('error_description')
   if (oauthError) say(oauthError, 'error')
   const run = async (task) => {
@@ -76,7 +76,7 @@ function authPage() {
       const { error, data } = await task()
       if (error) throw error
       if (data.url) return // Google redirect in progress
-      if (data.session) { say('Success. Opening your dashboard…', 'ok'); location.assign('/dashboard') }
+      if (data.session) { say('Success. Opening your dashboard…', 'ok'); location.assign('https://webview-maker-two.vercel.app/') }
       else say('Check your email to confirm your account. If you already have one, sign in.', 'ok')
     } catch (e) { say(e.message, 'error') }
     buttons.forEach(b => b.disabled = false)
@@ -116,7 +116,7 @@ async function init() {
   const { data: { session } } = await supabase.auth.getSession()
   user = session?.user ?? null
   if (page === 'dashboard' && !user) return location.replace('/login')
-  if ((page === 'login' || page === 'signup') && user) return location.replace('/dashboard')
+  if ((page === 'login' || page === 'signup') && user) return location.replace('https://webview-maker-two.vercel.app/')
   showUser()
   supabase.auth.onAuthStateChange((event, s) => {
     user = s?.user ?? null
