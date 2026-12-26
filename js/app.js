@@ -5,7 +5,7 @@ const links = [['Home','/#home'],['Features','/#features'],['How It Works','/#ho
 const a = ([t, h]) => `<a href="${h}">${t}</a>`
 let user = null, leaving = false
 
-$('#nav').innerHTML = `<header class="glass"><a class="logo" href="/"><i>&lt;/&gt;</i>WebView Builder</a>
+$('#nav').innerHTML = `<header class="glass"><a class="logo" href="/"><img src="/logo.png" alt="MVP WebView Builder logo">WebView Builder</a>
 <nav class="desk">${links.map(a).join('')}<span class="acct"></span></nav>
 <button id="open" aria-label="Open menu" aria-expanded="false">☰</button></header>
 <div id="overlay"></div><aside id="drawer" aria-label="Menu" inert>
