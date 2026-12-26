@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | WebView Builder</title><link rel="stylesheet" href="/css/style.css"></head>
+<body data-page="dashboard">
+<div id="nav"></div>
+<main class="wrap dash">
+<p id="msg" role="status">Loading…</p>
+<div id="private" hidden>
+  <div class="user"></div>
+  <form id="create" class="glass"><h2>Create New App</h2>
+    <label>App Name<input name="app_name" maxlength="50" required></label>
+    <label>Website URL<input name="website_url" type="url" placeholder="https://example.com" required></label>
+    <button class="btn">Save app</button></form>
+  <h2 id="apps">My Apps</h2><ul id="list" class="grid two"></ul>
+</div>
+</main>
+<script type="module" src="/js/app.js"></script></body></html>
